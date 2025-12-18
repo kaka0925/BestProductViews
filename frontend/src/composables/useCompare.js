@@ -1,0 +1,63 @@
+import { ref, computed } from 'vue';
+
+const compareList = ref([]);
+
+export function useCompare() {
+  const addToCompare = (product) => {
+    if (compareList.value.length >= 4) {
+      alert('You can compare up to 4 products at a time');
+      return;
+    }
+
+    const exists = compareList.value.find(p => p.id === product.id);
+    if (!exists) {
+      compareList.value.push(product);
+    }
+  };
+
+  const removeFromCompare = (productId) => {
+    compareList.value = compareList.value.filter(p => p.id !== productId);
+  };
+
+  const clearCompare = () => {
+    compareList.value = [];
+  };
+
+  const isInCompare = (productId) => {
+    return compareList.value.some(p => p.id === productId);
+  };
+
+  // Toggle product in/out of compare list
+  const toggleProduct = (product) => {
+    const exists = compareList.value.find(p => p.id === product.id);
+    if (exists) {
+      removeFromCompare(product.id);
+    } else {
+      addToCompare(product);
+    }
+  };
+
+  const compareCount = computed(() => compareList.value.length);
+
+  // Can only compare if we have 2-4 products selected
+  const canCompare = computed(() => compareList.value.length >= 2 && compareList.value.length <= 4);
+
+  // Alias for clearCompare
+  const clearAll = () => {
+    clearCompare();
+  };
+
+  return {
+    compareList,
+    selectedProducts: compareList, // Alias for CompareBar compatibility
+    addToCompare,
+    removeFromCompare,
+    clearCompare,
+    clearAll,
+    isInCompare,
+    isSelected: isInCompare, // Alias for ProductCard compatibility
+    toggleProduct,
+    compareCount,
+    canCompare
+  };
+}

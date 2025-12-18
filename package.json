@@ -1,0 +1,21 @@
+{
+  "name": "bestproductviews",
+  "version": "1.0.0",
+  "description": "Best product reviews and rankings",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync-sheets.js",
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "preview": "cd frontend && npm run preview"
+  },
+  "keywords": [
+    "product-reviews",
+    "rankings",
+    "comparison"
+  ],
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "googleapis": "^134.0.0"
+  }
+}
